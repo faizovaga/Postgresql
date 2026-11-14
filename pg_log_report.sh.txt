@@ -1,0 +1,60 @@
+root@ubuntu2204server:~# cat  /usr/local/bin/pg_log_report.sh
+#!/bin/bash
+
+TO_EMAIL="some_admin@mail.ru"
+PG_LOG="/var/log/postgresql/postgresql-14-main.log"
+REPORT_FILE="/tmp/cron_pg_report.txt"
+MARKER_FILE="/tmp/.report_last_run"
+
+# ==========================================
+# ТРАП (ОБРАБОТКА СИГНАЛОВ И ОЧИСТКА)
+# ==========================================
+cleanup() {
+    local exit_code=$?
+    if [ $exit_code -eq 0 ]; then
+        touch "$MARKER_FILE"
+    fi
+        rm -f "$REPORT_FILE"
+    exit $exit_code
+}
+trap cleanup EXIT INT TERM
+
+generate_report() {
+    if [ ! -f "$PG_LOG" ]; then
+        echo "Ошибка: Файл лога $PG_LOG не найден." > "$REPORT_FILE"
+        return 1
+    fi
+
+    {
+        echo "Отчет по логам PostgreSQL от $(date '+%Y-%m-%d %H:%M:%S')"
+        echo "=================================================="
+        echo ""
+        echo "--- 1. Топ ошибок (ERROR, FATAL, PANIC) ---"
+        awk '/(ERROR|FATAL|PANIC):/ {
+            match($0, /(ERROR|FATAL|PANIC):.*/);
+            print substr($0, RSTART, RLENGTH)
+        }' "$PG_LOG" | sort | uniq -c | sort -nr | head -n 20
+
+        echo ""
+        echo "--- 2. Последние 30 подключений к БД ---"
+        awk '/connection authorized/ {print $1, $2, $NF}' "$PG_LOG" | tail -n 30
+        echo ""
+    } > "$REPORT_FILE"
+}
+
+send_report() {
+    if [ -s "$REPORT_FILE" ]; then
+echo ""
+
+    fi
+}
+
+# ==========================================
+# ТОЧКА ВХОДА
+# ==========================================
+main() {
+    generate_report
+    send_report
+}
+
+main
