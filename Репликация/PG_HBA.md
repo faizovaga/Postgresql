@@ -20,7 +20,7 @@ pg-master   ansible_connection=local
 pg-replica1 ansible_host=192.168.0.131 ansible_user=vagrant ansible_private_key_file=~/.ssh/vagrant_key
 pg-replica2 ansible_host=192.168.0.132 ansible_user=vagrant ansible_private_key_file=~/.ssh/vagrant_key
 EOF
-
+---
 ---
 cat << 'EOF' > /root/postgresql/pg_hba.yml
 
