@@ -81,7 +81,7 @@ cat << 'EOF' > /root/postgresql/pg_hba.yml
         name: postgresql
         state: reloaded
 EOF
-
+---
 
 
 Запуск плейбука и проверка результатов:
