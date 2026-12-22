@@ -13,7 +13,7 @@ cat << 'EOF' > /root/postgresql/templates/pg_hba.conf.j2
 {% endfor %}
 EOF
 
-
+---
 cat << 'EOF' > /root/postgresql/hosts
 [postgresql]
 pg-master   ansible_connection=local
