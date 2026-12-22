@@ -1,3 +1,4 @@
+---
 sudo apt update && sudo apt install -y ansible
 
 ssh-keygen -t ed25519 -f ~/.ssh/vagrant_key -N ""
@@ -13,14 +14,14 @@ cat << 'EOF' > /root/postgresql/templates/pg_hba.conf.j2
 {% endfor %}
 EOF
 
----
+
 cat << 'EOF' > /root/postgresql/hosts
 [postgresql]
 pg-master   ansible_connection=local
 pg-replica1 ansible_host=192.168.0.131 ansible_user=vagrant ansible_private_key_file=~/.ssh/vagrant_key
 pg-replica2 ansible_host=192.168.0.132 ansible_user=vagrant ansible_private_key_file=~/.ssh/vagrant_key
 EOF
----
+
 ---
 cat << 'EOF' > /root/postgresql/pg_hba.yml
 
