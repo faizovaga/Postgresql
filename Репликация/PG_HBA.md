@@ -118,7 +118,7 @@ EOF
 
 1. На `pg-master` задайте пароль в `psql`:
    ```sql
-   ALTER USER postgres WITH PASSWORD '12345';
+   ALTER USER postgres WITH PASSWORD 'postgres';
    ```
 2. Создайте `/var/lib/postgresql/.pgpass` на всех серверах кластера:
    ```bash
